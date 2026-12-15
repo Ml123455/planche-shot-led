@@ -1,70 +1,143 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Planche à shot LED en bois — fait main à Bonnelles (78)</title>
-<meta name="description" content="Planche à shot en chêne ou hêtre, 1 m, 10 à 12 shots éclairés par LED. Fabriquée à la main à Bonnelles (Yvelines). 179 €.">
-<style>
-:root{--bg:#0e0b09;--card:#1a1411;--wood:#b07a45;--txt:#f1e8dd;--mut:#a89a8a}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--txt);font:17px/1.6 system-ui,sans-serif}
-section{max-width:960px;margin:auto;padding:64px 20px}
-h1{font:700 clamp(2rem,6vw,3.6rem)/1.1 Georgia,serif}
-h2{font:600 1.8rem Georgia,serif;margin-bottom:24px}
-p.lead{color:var(--mut);max-width:560px;margin:20px auto 32px}
-.hero{text-align:center;padding-top:80px}
-.btn{display:inline-block;background:var(--wood);color:#16100b;font-weight:700;padding:14px 28px;border-radius:999px;text-decoration:none}
-.btn:hover{filter:brightness(1.15)}
-.hero-img{display:block;height:auto;margin:48px auto 0;width:100%;max-width:440px;border-radius:14px;box-shadow:0 20px 50px #000a}
-.cap{color:var(--mut);font-size:.9rem;text-align:center;margin-top:10px}
-.making{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.making figure img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;display:block}
-.making figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.card{background:var(--card);border-radius:14px;padding:22px}
-.card b{display:block;margin-bottom:6px;color:var(--wood)}
-.card span{color:var(--mut);font-size:.95rem}
-.price{font:700 3rem Georgia,serif;color:var(--wood)}
-.cta{text-align:center}
-footer{text-align:center;color:var(--mut);font-size:.85rem;padding:32px}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080605">
+<title>Planche à shot lumineuse — faite main, en précommande</title>
+<meta name="description" content="Planche à shot lumineuse faite main : la grande (2 m, 22 shots, sans fil) ou la petite (9 shots). Un anneau LED sous chaque verre. Fabriquée dans les Yvelines, en précommande.">
+<meta property="og:title" content="Planche à shot lumineuse — faite main">
+<meta property="og:description" content="Un anneau de lumière sous chaque verre. Deux modèles : 22 ou 9 shots. En précommande.">
+<meta property="og:image" content="https://ml123455.github.io/planche-shot-led/img/grande-hero.jpg">
+<link rel="preload" href="fonts/is-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="planche.css?v=25">
+<script>document.documentElement.className='js noir'</script>
+<script type="application/ld+json">
+[{"@context":"https://schema.org","@type":"Product","name":"Planche à shot lumineuse — la grande","description":"Planche à shot de 2 mètres en chêne massif, 22 shots de 4 cl, un anneau LED sous chaque verre, sans fil sur batterie rechargeable. Fabriquée à la main à Bonnelles (78).","image":"https://ml123455.github.io/planche-shot-led/img/grande-hero.jpg","material":"Chêne massif","brand":{"@type":"Brand","name":"LGM Artisanat"}},
+{"@context":"https://schema.org","@type":"Product","name":"Planche à shot lumineuse — la petite","description":"Planche à shot de 9 shots, un anneau LED sous chaque verre, sur câble. Fabriquée à la main à Bonnelles (78).","image":"https://ml123455.github.io/planche-shot-led/img/petite-hero.jpg","brand":{"@type":"Brand","name":"LGM Artisanat"}}]
+</script>
 </head>
 <body>
-<section class="hero">
-<h1>La planche à shot<br>qui s'allume.</h1>
-<p class="lead">Une planche en chêne massif d'1 m, 10 à 12 shots, chacun éclairé par sa propre LED. Fabriquée à la main à Bonnelles, dans les Yvelines.</p>
-<a class="btn" href="#commande">Réserver la mienne</a>
-<img class="hero-img" src="img/soiree.jpg" alt="Prototype de la planche à shot en chêne avec verres éclairés en bleu et rose" width="825" height="1100">
-<p class="cap">Le prototype, testé en soirée</p>
-</section>
 
-<section>
-<h2>Pensée pour les soirées</h2>
-<div class="grid">
-<div class="card"><b>Bois massif</b><span>Chêne ou hêtre, 1 m × 6 cm × 2 cm. Une vraie pièce d'atelier, pas du plastique.</span></div>
-<div class="card"><b>Un anneau LED par shot</b><span>Chaque trou est éclairé en couleur par son propre anneau LED. Version finale : résine blanche pour un halo doux.</span></div>
-<div class="card"><b>Au rythme de la musique</b><span>En développement : un micro pour faire danser les couleurs sur le son de la soirée.</span></div>
-<div class="card"><b>Sans fil</b><span>Alimentée par une batterie USB 5 V standard : pas de prise à chercher.</span></div>
-</div>
-</section>
+<div class="scene" aria-hidden="true"><div class="glow" id="glow"></div></div>
 
-<section>
-<h2>Le prototype, étape par étape</h2>
-<div class="making">
-<figure><img src="img/anneaux.jpg" alt="Trous percés dans le chêne avec un anneau LED allumé au fond" loading="lazy"><figcaption>Perçage du chêne et anneaux LED au fond de chaque trou</figcaption></figure>
-<figure><img src="img/cablage.jpg" alt="Anneau LED WS2812B câblé sous la planche" loading="lazy"><figcaption>Câblage de chaque anneau, un par un</figcaption></figure>
-<figure><img src="img/ruban.jpg" alt="Ruban LED logé sur le côté de la planche" loading="lazy"><figcaption>Ruban LED logé sur le côté</figcaption></figure>
-</div>
-</section>
+<header class="haut">
+  <a class="marque" href="#accueil">LGM <em>planche à shot</em></a>
+  <div class="teintes" role="group" aria-label="Couleur de la lumière">
+    <button type="button" data-c="blanc" aria-label="Blanc chaud" aria-pressed="true"></button>
+    <button type="button" data-c="rose" aria-label="Rose" aria-pressed="false"></button>
+    <button type="button" data-c="bleu" aria-label="Bleu" aria-pressed="false"></button>
+    <button type="button" data-c="rouge" aria-label="Rouge" aria-pressed="false"></button>
+  </div>
+</header>
 
-<section class="cta" id="commande">
-<h2>Fabriquée à la commande</h2>
-<div class="price">179 €</div>
-<p class="lead">Le prototype fonctionne ; les premières planches finales sont en préparation dans mon atelier. Dites-moi pour quelle occasion (EVG, EVJF, anniversaire, bar…) et je vous réponds avec le délai.</p>
-<a class="btn" href="mailto:CONTACT@A-REMPLIR?subject=Planche%20%C3%A0%20shot%20LED">Me contacter</a>
-</section>
+<main id="scene">
 
-<footer>Marius · menuiserie &amp; agencement · Bonnelles (78) · Fait main en France</footer>
+  <!-- 1. ACCUEIL -->
+  <section class="vue on" id="accueil" aria-labelledby="t-accueil">
+    <div class="hublot"><div class="in">
+      <img data-c="blanc" class="on" src="img/grande-hero-cadre.jpg" alt="La grande planche allumée en blanc chaud, les verres alignés dans la fumée" fetchpriority="high">
+      <img data-c="rose" src="img/grande-rose.jpg" alt="La grande planche allumée en rose" loading="lazy">
+      <img data-c="bleu" src="img/couleur-bleu.jpg" alt="Les anneaux de la planche vus de dessus, allumés en bleu" loading="lazy">
+      <img data-c="rouge" src="img/petite-hero.jpg" alt="La petite planche allumée en rouge" loading="lazy">
+    </div></div>
+    <div class="txt">
+      <h1 id="t-accueil">Planche à shot <em>lumineuse</em></h1>
+      <p class="chapo">Une planche en bois, un anneau de LED sous chaque verre. Faite main à Bonnelles (78).</p>
+      <p class="pd"><span>La grande, 22 shots<b data-cfg="prix"></b></span><span>La petite, 9 shots<b data-cfg="prix_petite"></b></span></p>
+      <a class="cta" href="#reserver">Réserver la mienne</a>
+    </div>
+  </section>
+
+  <!-- 2. MODÈLES : chaque planche en photo, la petite deux fois moins large que la grande -->
+  <section class="vue" id="modeles" aria-labelledby="t-modeles">
+    <h2 id="t-modeles" class="sr">Les deux modèles</h2>
+    <article class="modele">
+      <div class="hublot droit"><div class="in"><img src="img/grande-large.jpg" alt="La grande planche vue de dessus : une longue rangée de verres éclairés, du blanc chaud au blanc froid" loading="lazy"></div></div>
+      <div class="cap">
+        <h3>La grande</h3>
+        <p class="prix"><span data-cfg="prix"></span></p>
+        <p class="accroche"><b>22 shots</b> 2 m en chêne massif, sans fil.</p>
+        <a class="cta" href="#reserver" data-reserve="grande">Réserver</a>
+      </div>
+    </article>
+    <article class="modele petite">
+      <div class="hublot droit"><div class="in"><img src="img/petite-large.jpg" alt="La petite planche vue de dessus, ses neuf verres éclairés en rouge" loading="lazy"></div></div>
+      <div class="cap">
+        <h3>La petite</h3>
+        <p class="prix"><span data-cfg="prix_petite"></span></p>
+        <p class="accroche"><b>9 shots</b> Sur câble.</p>
+        <a class="cta" href="#reserver" data-reserve="petite">Réserver</a>
+      </div>
+    </article>
+    <p class="signe">Un anneau LED sous chaque verre, 4 couleurs au choix (en haut). La planche ne détecte pas le liquide.</p>
+  </section>
+
+  <!-- 3. RÉSERVER -->
+  <section class="vue" id="reserver" aria-labelledby="t-reserver">
+    <h2 id="t-reserver">Réserver, <em>sans rien payer.</em></h2>
+    <p class="texte">Je vous réponds personnellement pour confirmer le prix, la date et la remise.</p>
+    <ul class="infos">
+      <li data-if="acompte">Acompte à la confirmation : <b data-cfg="acompte"></b></li>
+      <li data-if="delai">Délai de fabrication : <b data-cfg="delai"></b></li>
+      <li data-if="exemplaires">Première série : <b data-cfg="exemplaires"></b> planches</li>
+      <li data-if="verres">Verres : <b data-cfg="verres"></b></li>
+      <li data-if="remise">Remise : <b data-cfg="remise"></b></li>
+    </ul>
+    <form id="resa" novalidate>
+      <div><label for="prenom">Prénom</label><input id="prenom" name="prenom" autocomplete="given-name" required maxlength="60"></div>
+      <div class="rang">
+        <fieldset class="puces">
+          <legend>Modèle</legend>
+          <label><input type="radio" name="modele" value="grande" checked><span>La grande<b><i>22 shots</i><i data-cfg="prix"></i></b></span></label>
+          <label><input type="radio" name="modele" value="petite"><span>La petite<b><i>9 shots</i><i data-cfg="prix_petite"></i></b></span></label>
+        </fieldset>
+        <div class="nb"><label for="nombre">Nombre</label>
+          <select id="nombre" name="nombre"><option value="1">1</option><option value="2">2</option><option value="3 ou plus">3+</option></select></div>
+      </div>
+      <textarea id="message" name="message" rows="2" maxlength="600" aria-label="Message (facultatif)" placeholder="Message (facultatif) : bar, anniversaire, cadeau…"></textarea>
+      <div class="btns">
+        <button class="cta" type="submit" value="wa">Envoyer sur WhatsApp</button>
+        <button class="cta sec" type="submit" value="mail">Par e-mail</button>
+      </div>
+      <p class="note">Le formulaire prépare un message que vous envoyez vous-même. Rien n'est enregistré ici.</p>
+    </form>
+  </section>
+
+  <!-- 4. ATELIER : à la toute fin, la vidéo de l'époxy flambé visible tout de suite -->
+  <section class="vue" id="atelier" aria-labelledby="t-atelier">
+    <h2 id="t-atelier">Faite à la main, <em>à Bonnelles.</em></h2>
+    <figure class="flambe">
+      <div class="hublot droit"><div class="in">
+        <video src="vid/epoxy.mp4" poster="vid/epoxy-poster.jpg" muted loop playsinline preload="none" controls aria-label="Le chalumeau passe sur la planche pour flamber l'époxy"></video>
+      </div></div>
+      <figcaption><b>L'époxy flambé</b> Un coup de chalumeau sur l'époxy, pour en chasser les bulles.</figcaption>
+    </figure>
+    <ul class="etapes">
+      <li><img src="img/atelier-percage.jpg" alt="Les logements des verres percés dans la planche, à l'établi" loading="lazy">Le perçage</li>
+      <li><img src="img/atelier-anneaux.jpg" alt="Anneaux de LED posés dans les logements" loading="lazy">Les anneaux</li>
+      <li><img src="img/atelier-allumage.jpg" alt="Premier allumage de la planche en bleu" loading="lazy">Premier allumage</li>
+    </ul>
+    <p class="signe">Dessinée, fabriquée et câblée par Marius, menuisier agenceur en alternance. La première a servi lors d'une soirée de 45 personnes : tout le monde l'a filmée.</p>
+  </section>
+
+</main>
+
+<nav class="planche" aria-label="Parcourir le site">
+  <p class="indice" id="indice">Glissez le doigt sur la planche</p>
+  <div class="rail" id="rail" aria-hidden="true"></div>
+  <ul class="reperes">
+    <li><a href="#accueil" aria-current="page">Accueil</a></li>
+    <li><a href="#modeles">Modèles</a></li>
+    <li><a href="#reserver">Réserver</a></li>
+    <li><a href="#atelier">Atelier</a></li>
+  </ul>
+  <p class="legal">L'abus d'alcool est dangereux pour la santé, à consommer avec modération. © 2026 LGM Artisanat</p>
+</nav>
+
+<script src="reglages.js?v=4"></script>
+<script src="planche.js?v=9"></script>
 </body>
 </html>
