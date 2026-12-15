@@ -3,7 +3,7 @@
 
 :root{
   --lum:255 214 150;
-  --bg:#080605; --tx:#f5ece1; --mu:rgb(245 236 225/.74);
+  --bg:#060403; --tx:#fffaf2; --mu:rgb(255 250 242/.9);
   --serif:"Instrument Serif","Iowan Old Style",Georgia,serif;
   --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
   --haut:calc(56px + env(safe-area-inset-top));
@@ -11,18 +11,19 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{background:var(--bg);color:var(--tx);font-family:var(--serif);font-size:20px;line-height:1.25;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);font-size:18px;line-height:1.35;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 .js body{overflow:hidden;overscroll-behavior:none}
 a{color:inherit}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid rgb(var(--lum));outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 em{font-style:italic}
+.marque,.vue h1,.vue h2,.modele h3,.flambe b{font-family:var(--serif)}
 
 /* ---------- scène : la lumière qui monte de la planche ---------- */
 .scene{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .glow{position:absolute;inset:auto 0 0 0;height:88%;--hx:50%;
-  background:radial-gradient(ellipse 90% 72% at var(--hx) 100%,rgb(var(--lum)/.40),rgb(var(--lum)/.12) 44%,transparent 74%);
+  background:radial-gradient(ellipse 90% 72% at var(--hx) 100%,rgb(var(--lum)/.30),rgb(var(--lum)/.08) 44%,transparent 74%);
   transform-origin:50% 100%;animation:respire 7s ease-in-out infinite;transition:opacity 1.8s ease}
 .noir .glow{opacity:0}
 @keyframes respire{50%{transform:scale(1.07,.93)}}
@@ -54,7 +55,7 @@ main{position:fixed;inset:var(--haut) 0 var(--bas) 0;container-type:size}
 .vue h2{font-size:min(11.6cqw,7.2cqh)}
 h1 em,h2 em{color:rgb(var(--lum));text-shadow:0 0 .6em rgb(var(--lum)/.5)}
 .vue h1:focus,.vue h2:focus{outline:none}
-.texte,.chapo,.signe{color:rgb(245 236 225/.8);font-size:21px;line-height:1.22}
+.texte,.chapo,.signe{color:var(--tx);font-size:19px;line-height:1.35}
 
 /* ---------- hublot : une photo dans un anneau de LED ---------- */
 .hublot{position:relative;aspect-ratio:1;border-radius:50%;background:#050403;flex:none;
@@ -69,22 +70,19 @@ h1 em,h2 em{color:rgb(var(--lum));text-shadow:0 0 .6em rgb(var(--lum)/.5)}
 
 /* ---------- boutons ---------- */
 .cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;border:2px solid rgb(var(--lum));background:rgb(var(--lum)/.08);color:var(--tx);
-  font:italic 400 23px var(--serif);text-decoration:none;cursor:pointer;
+  font:600 18px var(--sans);text-decoration:none;cursor:pointer;
   box-shadow:0 0 26px rgb(var(--lum)/.32),inset 0 0 18px rgb(var(--lum)/.16);transition:background .3s,box-shadow .3s,transform .15s}
 .cta:hover{background:rgb(var(--lum)/.2);box-shadow:0 0 38px rgb(var(--lum)/.5),inset 0 0 22px rgb(var(--lum)/.25)}
 .cta:active{transform:scale(.97)}
-.cta.sec{border-color:rgb(var(--lum)/.45);box-shadow:none;background:none;color:var(--mu)}
+.cta.sec{border-color:rgb(var(--lum)/.6);box-shadow:none;background:none;color:var(--tx)}
 
 /* ---------- 1. accueil : ce que c'est, les prix, le bouton ---------- */
 #accueil{padding-bottom:36px}
-#accueil .hublot{width:min(86cqw,32cqh);align-self:flex-end;margin:auto 0}
+#accueil .hublot{width:min(86cqw,38cqh);align-self:flex-end;margin:auto 0}
 #accueil .txt{max-width:21em}
 #accueil .chapo{margin:14px 0 14px;max-width:19em}
-.pd{display:flex;gap:26px;margin:0 0 18px}
-.pd span{display:flex;flex-direction:column;white-space:nowrap;font-size:clamp(15px,4.4cqw,18px);line-height:1.05;color:var(--mu)}
-.pd b{font-weight:400;font-size:min(10cqw,6cqh);line-height:1.1;color:rgb(var(--lum));text-shadow:0 0 .5em rgb(var(--lum)/.5)}
-@media (max-width:899px) and (max-height:840px){#accueil .hublot{width:min(86cqw,27cqh)}}
-@media (max-width:899px) and (max-height:700px){#accueil .hublot{width:min(86cqw,26cqh)}}
+@media (max-width:899px) and (max-height:840px){#accueil .hublot{width:min(86cqw,35cqh)}}
+@media (max-width:899px) and (max-height:700px){#accueil .hublot{width:min(86cqw,30cqh)}}
 
 /* ---------- 2. modèles : chaque planche en photo, la petite deux fois moins large que la grande ---------- */
 #modeles{justify-content:center;gap:min(3.4cqh,26px)}
@@ -92,51 +90,51 @@ h1 em,h2 em{color:rgb(var(--lum));text-shadow:0 0 .6em rgb(var(--lum)/.5)}
 .petite .hublot{width:50%}
 .cap{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 14px;margin-top:12px}
 .modele h3{font:italic 400 min(9.4cqw,6cqh)/1 var(--serif);color:rgb(var(--lum));text-shadow:0 0 .5em rgb(var(--lum)/.5)}
-.accroche{font-size:clamp(16px,3.2cqh,20px);line-height:1.15;color:rgb(245 236 225/.9)}
-.accroche b{display:block;font-weight:400;font-size:1.45em;line-height:1.1;color:var(--tx)}
-.prix{font-size:min(11cqw,6.4cqh);line-height:1;text-align:right;color:rgb(var(--lum));text-shadow:0 0 .5em rgb(var(--lum)/.5)}
-.modele .cta{min-height:44px;padding:0 22px;font-size:20px}
-.signe{font-size:18px;color:var(--mu)}
+.accroche{font-size:clamp(15px,3cqh,18px);line-height:1.25;color:var(--tx)}
+.accroche b{display:block;font-weight:700;font-size:1.25em;line-height:1.15;color:var(--tx)}
+.prix{font-weight:700;font-size:min(8.6cqw,5.2cqh);line-height:1;text-align:right;color:rgb(var(--lum));text-shadow:0 0 .5em rgb(var(--lum)/.5)}
+.modele .cta{min-height:44px;padding:0 22px;font-size:17px}
+.signe{font-size:16px;color:var(--tx)}
 
 /* ---------- 4. atelier : la vidéo de l'époxy flambé, puis trois étapes, rien à ouvrir ---------- */
 #atelier{justify-content:center;gap:min(2.8cqh,20px)}
 #atelier h2{font-size:min(9.6cqw,6cqh)}
 .flambe{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
 .flambe .hublot{width:min(52cqw,36cqh)}
-.flambe figcaption{font-size:clamp(15px,3cqh,19px);line-height:1.2;color:rgb(245 236 225/.86)}
+.flambe figcaption{font-size:clamp(15px,3cqh,18px);line-height:1.3;color:var(--tx)}
 .flambe b{display:block;font:italic 400 1.5em/1.05 var(--serif);color:rgb(var(--lum));text-shadow:0 0 .5em rgb(var(--lum)/.5);margin-bottom:6px}
-.etapes{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font:italic 400 clamp(14px,2.6cqh,17px)/1.1 var(--serif);color:var(--mu);text-align:center}
+.etapes{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font:600 clamp(13px,2.4cqh,15px)/1.2 var(--sans);color:var(--tx);text-align:center}
 .etapes img{display:block;width:100%;height:min(30cqw,18cqh);object-fit:cover;border-radius:10px;margin-bottom:6px}
 
 /* ---------- 3. réserver ---------- */
 #reserver{gap:10px}
 .infos{list-style:none;font:14px/1.5 var(--sans);color:var(--mu)}
 form{display:flex;flex-direction:column;gap:12px;margin-top:2px}
-label,legend{display:block;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-bottom:5px}
+label,legend{display:block;font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-bottom:5px}
 input:not([type=radio]),select,textarea{width:100%;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid rgb(245 236 225/.22);background:rgb(255 255 255/.05);color:var(--tx);font:16px var(--sans);transition:border-color .25s,box-shadow .25s}
 textarea{padding:11px 14px;resize:none;line-height:1.35}
 select{appearance:none;-webkit-appearance:none;padding-right:8px;background-image:none}
 input::placeholder,textarea::placeholder{color:rgb(245 236 225/.5)}
 input:not([type=radio]):focus,select:focus,textarea:focus{outline:none;border-color:rgb(var(--lum));box-shadow:0 0 0 3px rgb(var(--lum)/.2)}
-.rang{display:grid;grid-template-columns:1fr 70px;gap:12px;align-items:end}
+.rang{display:grid;grid-template-columns:1fr 80px;gap:12px;align-items:end}
 .puces{border:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .puces legend{grid-column:1/-1;padding:0}
 .puces label{margin:0;text-transform:none;letter-spacing:0;font:inherit;color:inherit;position:relative}
 .puces input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
-.puces span{display:flex;flex-direction:column;gap:2px;min-height:60px;justify-content:center;padding:6px 10px;border-radius:14px;border:1px solid rgb(245 236 225/.22);font:italic 400 22px/1.05 var(--serif);color:rgb(245 236 225/.62);transition:all .3s}
-.puces b{display:flex;flex-wrap:wrap;gap:0 7px;font:600 13px var(--sans);letter-spacing:.02em;color:var(--mu)}
+.puces span{display:flex;flex-direction:column;gap:2px;min-height:60px;justify-content:center;padding:6px 10px;border-radius:14px;border:1px solid rgb(255 250 242/.4);font:600 18px/1.1 var(--sans);color:var(--tx);transition:all .3s}
+.puces b{display:flex;flex-wrap:wrap;gap:0 7px;font:500 14px var(--sans);letter-spacing:.01em;color:var(--mu)}
 .puces b i{font-style:normal;white-space:nowrap}
 @media (max-width:370px){.puces b{flex-direction:column}}
 .puces input:checked+span{border:2px solid rgb(var(--lum));padding:5px 9px;color:var(--tx);background:rgb(var(--lum)/.1);box-shadow:0 0 22px rgb(var(--lum)/.35),inset 0 0 16px rgb(var(--lum)/.14)}
 .puces input:checked+span b{color:color-mix(in srgb,rgb(var(--lum)) 62%,#fff)}
 .puces input:focus-visible+span{outline:2px solid rgb(var(--lum));outline-offset:3px}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
-.btns .cta{flex:1 1 auto;padding:0 14px;font-size:clamp(17px,5vw,21px)}
-.note{font:13px/1.4 var(--sans);color:var(--mu)}
+.btns{display:flex;gap:10px;margin-top:4px}
+.btns .cta{flex:1 1 0;padding:0 10px;font-size:clamp(16px,4.4vw,18px)}
+.note{font:14px/1.4 var(--sans);color:var(--mu)}
 
 /* ---------- la planche : rail de 22 anneaux = navigation ---------- */
 .planche{position:fixed;inset:auto 0 0 0;height:var(--bas);padding:0 16px calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:flex-end;z-index:6}
-.indice{position:absolute;left:0;right:0;bottom:100%;text-align:center;font:italic 17px var(--serif);color:rgb(245 236 225/.88);opacity:0;transition:opacity .8s;pointer-events:none;margin-bottom:-4px}
+.indice{position:absolute;left:0;right:0;bottom:100%;text-align:center;font:600 15px var(--sans);color:var(--tx);opacity:0;transition:opacity .8s;pointer-events:none;margin-bottom:-4px}
 html[data-vue=accueil]:not(.appris):not(.noir) .indice{opacity:1}
 .rail{height:42px;padding:0 10px;display:grid;grid-template-columns:repeat(22,1fr);align-items:center;justify-items:center;touch-action:none;cursor:pointer}
 .rail{border-radius:999px;
@@ -149,14 +147,14 @@ html[data-vue=accueil]:not(.appris):not(.noir) .indice{opacity:1}
 /* les quatre vues : de vrais boutons, toujours sous le pouce */
 .reperes{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 4px}
 .reperes a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;border:1px solid rgb(245 236 225/.26);
-  font:italic 400 clamp(16px,4.6vw,18px)/1 var(--serif);color:var(--mu);text-decoration:none;white-space:nowrap;transition:color .3s,border-color .3s,background .3s,box-shadow .3s}
+  font:600 clamp(14px,4vw,16px)/1 var(--sans);color:var(--mu);text-decoration:none;white-space:nowrap;transition:color .3s,border-color .3s,background .3s,box-shadow .3s}
 .reperes a[aria-current]{color:var(--tx);border-color:rgb(var(--lum));background:rgb(var(--lum)/.14);box-shadow:0 0 16px rgb(var(--lum)/.45)}
-.legal{font:12px/1.3 var(--sans);color:rgb(245 236 225/.58);text-align:center;text-wrap:balance;padding:0 4px}
+.legal{font:12px/1.3 var(--sans);color:rgb(255 250 242/.78);text-align:center;text-wrap:balance;padding:0 4px}
 
 @media (max-height:700px){.vue{overflow-y:auto}}
 @media (max-width:899px) and (max-height:700px){#modeles{gap:14px}.cap{margin-top:8px}form{gap:9px}}
 @media (max-width:899px){#reserver{overflow-y:auto}}
-@media (max-width:899px){.texte,.chapo{font-size:clamp(16px,3.3cqh,21px)}.signe{font-size:clamp(14px,2.75cqh,18px)}}
+@media (max-width:899px){.texte,.chapo{font-size:clamp(15px,3.1cqh,19px)}.signe{font-size:clamp(14px,2.75cqh,16px)}}
 
 /* ---------- ordinateur ---------- */
 @media (min-width:900px) and (min-height:560px){
@@ -168,34 +166,32 @@ html[data-vue=accueil]:not(.appris):not(.noir) .indice{opacity:1}
   .vue{padding:0 7vw}
   .vue h1{font-size:min(7.2cqw,17cqh)}
   .vue h2{font-size:min(5.4cqw,13cqh)}
-  .texte,.chapo{font-size:25px}
-  .signe{font-size:21px}
+  .texte,.chapo{font-size:22px}
+  .signe{font-size:18px}
   .hublot .in{inset:10px}
-  .cta{min-height:58px;font-size:26px;padding:0 36px}
+  .cta{min-height:58px;font-size:20px;padding:0 36px}
 
   #accueil{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;column-gap:5vw}
   #accueil .txt{grid-column:1;grid-row:1;margin:0;max-width:none}
   #accueil .hublot{grid-column:2;grid-row:1;width:min(100%,94cqh);justify-self:center;align-self:center;margin:0}
   #accueil .chapo{max-width:24em;margin:20px 0 20px}
-  .pd span{font-size:22px}
-  .pd b{font-size:min(4.2cqw,10cqh)}
 
   .modele{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:4vw;align-items:center}
   .modele .hublot{width:min(100%,108cqh)}
   .petite .hublot{width:min(50%,54cqh)}
   .cap{margin-top:0;gap:10px 20px}
   .modele h3{font-size:min(3.4cqw,9cqh)}
-  .accroche{font-size:23px}
+  .accroche{font-size:20px}
   .prix{font-size:min(4.4cqw,10cqh)}
-  .modele .cta{min-height:50px;font-size:23px}
+  .modele .cta{min-height:50px;font-size:19px}
 
   #atelier{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:6vw;row-gap:22px;align-content:center;align-items:center}
   #atelier h2{grid-column:1;grid-row:1;align-self:end;font-size:min(5cqw,12cqh)}
   #atelier .signe{grid-column:1;grid-row:2;align-self:start;max-width:24em}
   .flambe{grid-column:2;grid-row:1;gap:26px}
   .flambe .hublot{width:min(22vw,46cqh)}
-  .flambe figcaption{font-size:23px}
-  .etapes{grid-column:2;grid-row:2;font-size:20px;gap:12px}
+  .flambe figcaption{font-size:20px}
+  .etapes{grid-column:2;grid-row:2;font-size:17px;gap:12px}
   .etapes img{height:24cqh}
 }
 @media (min-width:900px) and (min-height:560px){
@@ -209,7 +205,7 @@ html[data-vue=accueil]:not(.appris):not(.noir) .indice{opacity:1}
   .rail{height:66px;padding:0 18px}
   .rail i{width:min(66%,34px);border-width:3px}
   .reperes{margin:10px 18px 8px;gap:14px}
-  .reperes a{min-height:48px;font-size:23px}
+  .reperes a{min-height:48px;font-size:19px}
   .legal{font-size:12px}
 }
 
@@ -228,3 +224,15 @@ html[data-vue=accueil]:not(.appris):not(.noir) .indice{opacity:1}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
 }
+
+.puces.seule{grid-template-columns:1fr}
+.seule span{flex-direction:row;align-items:center;justify-content:space-between;min-height:48px}
+.seule span::after{content:"";width:22px;height:22px;flex:none;border-radius:50%;border:1px solid rgb(245 236 225/.35);transition:all .3s}
+.seule input:checked+span::after{content:"✓";display:grid;place-items:center;font:700 14px var(--sans);color:#080605;background:rgb(var(--lum));border-color:rgb(var(--lum))}
+@media (max-width:899px) and (max-height:850px){.seule span{min-height:40px}.puces span{min-height:52px}#reserver{gap:6px}form{gap:8px}.note{font-size:13px;line-height:1.3}.btns{margin-top:0}.btns .cta{min-height:48px}textarea{min-height:46px;height:46px}}
+
+/* ---------- accueil : comment ça marche, en 3 pas ---------- */
+.comment{list-style:none;display:flex;gap:8px;margin:0 0 14px;font:600 14px/1.2 var(--sans)}
+.comment li{flex:1;display:flex;gap:6px;align-items:flex-start;color:var(--tx)}
+.comment b{flex:none;width:22px;height:22px;border-radius:50%;background:rgb(var(--lum));color:#060403;display:grid;place-items:center;font:700 13px var(--sans)}
+@media (min-width:900px) and (min-height:560px){.comment{font-size:18px;gap:18px;max-width:30em;margin-bottom:22px}.comment b{width:28px;height:28px;font-size:15px}}

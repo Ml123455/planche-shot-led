@@ -187,11 +187,11 @@
   var f = $('#resa');
   var NOMS = { grande: 'La grande (2 m, 22 shots)', petite: 'La petite (9 shots)' };
   function wa(t) { return 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(t); }
-  function mail(t) { return 'mailto:' + C.email + '?subject=' + encodeURIComponent('Réservation planche à shot') + '&body=' + encodeURIComponent(t); }
+  function mail(t) { return 'mailto:' + C.email + '?subject=' + encodeURIComponent(f.test.checked ? 'Test gratuit planche à shot' : 'Réservation planche à shot') + '&body=' + encodeURIComponent(t); }
   function texte() {
     var d = new FormData(f), m = d.get('modele');
     var px = m === 'petite' ? C.prix_petite : C.prix;
-    return 'Bonjour, je souhaite réserver une planche à shot lumineuse.\n' +
+    return 'Bonjour, je souhaite réserver une planche à shot lumineuse' + (d.get('test') ? ', d\'abord pour la tester gratuitement' : '') + '.\n' +
       'Modèle : ' + NOMS[m] + (px ? ' — ' + px : '') + '\n' +
       'Prénom : ' + String(d.get('prenom')).trim() + '\n' +
       'Nombre de planches : ' + d.get('nombre') + '\n' +

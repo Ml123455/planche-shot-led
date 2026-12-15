@@ -9,14 +9,15 @@
 <meta name="description" content="Planche à shot lumineuse faite main : la grande (2 m, 22 shots, sans fil) ou la petite (9 shots). Un anneau LED sous chaque verre. Fabriquée dans les Yvelines, en précommande.">
 <meta property="og:title" content="Planche à shot lumineuse — faite main">
 <meta property="og:description" content="Un anneau de lumière sous chaque verre. Deux modèles : 22 ou 9 shots. En précommande.">
-<meta property="og:image" content="https://ml123455.github.io/planche-shot-led/img/grande-hero.jpg">
+<link rel="canonical" href="https://planche.lgmartisanat.com/">
+<meta property="og:image" content="https://planche.lgmartisanat.com/img/grande-hero.jpg">
 <link rel="preload" href="fonts/is-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="planche.css?v=25">
+<link rel="stylesheet" href="planche.css?v=35">
 <script>document.documentElement.className='js noir'</script>
 <script type="application/ld+json">
-[{"@context":"https://schema.org","@type":"Product","name":"Planche à shot lumineuse — la grande","description":"Planche à shot de 2 mètres en chêne massif, 22 shots de 4 cl, un anneau LED sous chaque verre, sans fil sur batterie rechargeable. Fabriquée à la main à Bonnelles (78).","image":"https://ml123455.github.io/planche-shot-led/img/grande-hero.jpg","material":"Chêne massif","brand":{"@type":"Brand","name":"LGM Artisanat"}},
-{"@context":"https://schema.org","@type":"Product","name":"Planche à shot lumineuse — la petite","description":"Planche à shot de 9 shots, un anneau LED sous chaque verre, sur câble. Fabriquée à la main à Bonnelles (78).","image":"https://ml123455.github.io/planche-shot-led/img/petite-hero.jpg","brand":{"@type":"Brand","name":"LGM Artisanat"}}]
+[{"@context":"https://schema.org","@type":"Product","name":"Planche à shot lumineuse — la grande","description":"Planche à shot de 2 mètres en chêne massif, 22 shots de 4 cl, un anneau LED sous chaque verre, sans fil sur batterie rechargeable. Fabriquée à la main à Bonnelles (78).","image":"https://planche.lgmartisanat.com/img/grande-hero.jpg","material":"Chêne massif","brand":{"@type":"Brand","name":"LGM Artisanat"}},
+{"@context":"https://schema.org","@type":"Product","name":"Planche à shot lumineuse — la petite","description":"Planche à shot de 9 shots, un anneau LED sous chaque verre, sur câble. Fabriquée à la main à Bonnelles (78).","image":"https://planche.lgmartisanat.com/img/petite-hero.jpg","brand":{"@type":"Brand","name":"LGM Artisanat"}}]
 </script>
 </head>
 <body>
@@ -45,8 +46,8 @@
     </div></div>
     <div class="txt">
       <h1 id="t-accueil">Planche à shot <em>lumineuse</em></h1>
-      <p class="chapo">Une planche en bois, un anneau de LED sous chaque verre. Faite main à Bonnelles (78).</p>
-      <p class="pd"><span>La grande, 22 shots<b data-cfg="prix"></b></span><span>La petite, 9 shots<b data-cfg="prix_petite"></b></span></p>
+      <p class="chapo">Chaque verre est posé sur un anneau de lumière. Planche en bois, faite main à Bonnelles (78).</p>
+      <ol class="comment"><li><b>1</b>Choisissez un modèle</li><li><b>2</b>Réservez, sans payer</li><li><b>3</b>Je vous réponds</li></ol>
       <a class="cta" href="#reserver">Réserver la mienne</a>
     </div>
   </section>
@@ -72,7 +73,7 @@
         <a class="cta" href="#reserver" data-reserve="petite">Réserver</a>
       </div>
     </article>
-    <p class="signe">Un anneau LED sous chaque verre, 4 couleurs au choix (en haut). La planche ne détecte pas le liquide.</p>
+    <p class="signe">Un anneau LED sous chaque verre. 4 couleurs : touchez les ronds en haut. La planche ne détecte pas le liquide.</p>
   </section>
 
   <!-- 3. RÉSERVER -->
@@ -87,22 +88,23 @@
       <li data-if="remise">Remise : <b data-cfg="remise"></b></li>
     </ul>
     <form id="resa" novalidate>
-      <div><label for="prenom">Prénom</label><input id="prenom" name="prenom" autocomplete="given-name" required maxlength="60"></div>
       <div class="rang">
-        <fieldset class="puces">
-          <legend>Modèle</legend>
-          <label><input type="radio" name="modele" value="grande" checked><span>La grande<b><i>22 shots</i><i data-cfg="prix"></i></b></span></label>
-          <label><input type="radio" name="modele" value="petite"><span>La petite<b><i>9 shots</i><i data-cfg="prix_petite"></i></b></span></label>
-        </fieldset>
+        <div><label for="prenom">Prénom</label><input id="prenom" name="prenom" autocomplete="given-name" required maxlength="60"></div>
         <div class="nb"><label for="nombre">Nombre</label>
           <select id="nombre" name="nombre"><option value="1">1</option><option value="2">2</option><option value="3 ou plus">3+</option></select></div>
       </div>
-      <textarea id="message" name="message" rows="2" maxlength="600" aria-label="Message (facultatif)" placeholder="Message (facultatif) : bar, anniversaire, cadeau…"></textarea>
+      <fieldset class="puces">
+        <legend>Modèle</legend>
+        <label><input type="radio" name="modele" value="grande" checked><span>La grande<b><i>22 shots</i><i data-cfg="prix"></i></b></span></label>
+        <label><input type="radio" name="modele" value="petite"><span>La petite<b><i>9 shots</i><i data-cfg="prix_petite"></i></b></span></label>
+      </fieldset>
+      <textarea id="message" name="message" rows="2" maxlength="600" aria-label="Message (facultatif)" placeholder="Message (facultatif) : bar, cadeau…"></textarea>
+      <div class="puces seule"><label><input type="checkbox" name="test" value="1"><span>Tester gratuitement</span></label></div>
       <div class="btns">
-        <button class="cta" type="submit" value="wa">Envoyer sur WhatsApp</button>
+        <button class="cta" type="submit" value="wa">Par WhatsApp</button>
         <button class="cta sec" type="submit" value="mail">Par e-mail</button>
       </div>
-      <p class="note">Le formulaire prépare un message que vous envoyez vous-même. Rien n'est enregistré ici.</p>
+      <p class="note">Le message est préparé : à vous de l'envoyer.</p>
     </form>
   </section>
 
@@ -126,7 +128,7 @@
 </main>
 
 <nav class="planche" aria-label="Parcourir le site">
-  <p class="indice" id="indice">Glissez le doigt sur la planche</p>
+  <p class="indice" id="indice">Touchez un bouton ou glissez sur la planche</p>
   <div class="rail" id="rail" aria-hidden="true"></div>
   <ul class="reperes">
     <li><a href="#accueil" aria-current="page">Accueil</a></li>
@@ -138,6 +140,6 @@
 </nav>
 
 <script src="reglages.js?v=4"></script>
-<script src="planche.js?v=9"></script>
+<script src="planche.js?v=11"></script>
 </body>
 </html>
